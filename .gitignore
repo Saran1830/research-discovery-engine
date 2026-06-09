@@ -1,0 +1,32 @@
+# IDE and local workspace metadata
+.idea/
+.vscode/
+*.iml
+.agents/
+.claude/
+SKILLS.md
+skills-lock.json
+
+# Environment files
+.env
+.env.*
+!.env.example
+frontend/.env.local
+
+# Build outputs and caches
+**/target/
+**/.next/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/coverage/
+**/dist/
+**/build/
+*.py[cod]
+*.class
+*.log
+
+# OS noise
+.DS_Store
+Thumbs.db

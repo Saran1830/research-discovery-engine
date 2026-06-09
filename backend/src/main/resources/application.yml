@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/papers
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  h2:
+    console:
+      enabled: ${H2_CONSOLE_ENABLED:false}
+
+app:
+  sidecar-url: ${SIDECAR_URL:http://localhost:8000}
+  chroma-url: ${CHROMA_URL:http://localhost:8001}
+  groq-api-key: ${GROQ_API_KEY:}
+  langsmith-api-key: ${LANGSMITH_API_KEY:}
+  langsmith-project: ${LANGSMITH_PROJECT:research-discovery}
+  arxiv-max-results: ${ARXIV_MAX_RESULTS:20}
+  graph-edge-threshold: ${GRAPH_EDGE_THRESHOLD:0.35}
+  cors-origins: ${CORS_ORIGINS:http://localhost:3000}
+  rest-connect-timeout-seconds: ${REST_CONNECT_TIMEOUT:10}
+  rest-read-timeout-seconds: ${REST_READ_TIMEOUT:60}
+
+logging:
+  level:
+    com.researchdiscovery: INFO
+    org.springframework.web: WARN
